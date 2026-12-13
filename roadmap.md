@@ -15,4 +15,4 @@ Done and checked in the running app with a test student:
 Open:
 - [ ] Live job listings inside the app: needs a licensed jobs data source the owner chooses
 - [ ] PM Internship Scheme and NATS portal links: removed because they did not load from the test environment; add back once the owner confirms the addresses
-- [ ] Not exercised: Google/Lovable sign-in round trip, email confirmation and reset emails, delete account
+- [ ] Not exercised: Google/Lovable sign-in round trip, email confirmation and reset emails (delete account and data isolation were checked with a test student)
