@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ALLOWED_HOSTS, OFFICIAL_PORTALS, buildSearchLinks } from "@/lib/opportunities";
 import { roadmapProgress } from "@/lib/progress";
+import { cacheActionFor } from "@/lib/session-cache";
 
 describe("opportunities only link to known real sites", () => {
   it("search links stay on the allowed job sites and carry the student's search", () => {
@@ -29,5 +30,19 @@ describe("roadmap progress", () => {
     expect(
       roadmapProgress([{ done: true }, { done: false }, { done: false }, { done: true }]),
     ).toBe(50);
+  });
+});
+
+describe("one student's saved data is never shown to the next person on the device", () => {
+  it("drops loaded data on sign-out", () => {
+    expect(cacheActionFor("SIGNED_OUT", "a", null)).toBe("clear");
+  });
+  it("drops loaded data when a different student signs in", () => {
+    expect(cacheActionFor("SIGNED_IN", "a", "b")).toBe("clear");
+  });
+  it("only refreshes when the same student signs in again", () => {
+    expect(cacheActionFor("SIGNED_IN", "a", "a")).toBe("refresh");
+    expect(cacheActionFor("SIGNED_IN", null, "a")).toBe("refresh");
+    expect(cacheActionFor("USER_UPDATED", "a", "a")).toBe("refresh");
   });
 });

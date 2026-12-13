@@ -379,6 +379,10 @@ function Privacy() {
         supabase.from("resumes").select("*").eq("user_id", id),
         supabase.from("chat_messages").select("*").eq("user_id", id),
       ]);
+      // A partial file would look complete, so stop if any part could not be read.
+      if ([profile, records, reports, steps, resume, chat].some((r) => r.error)) {
+        throw new Error("export failed");
+      }
       const all = {
         profile: profile.data,
         academic_records: records.data,

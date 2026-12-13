@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
 import { Toaster } from "@/components/ui/sonner";
+import { cacheActionFor } from "@/lib/session-cache";
 
 function NotFoundComponent() {
   return (
@@ -135,10 +136,27 @@ function RootComponent() {
   const router = useRouter();
 
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event) => {
+    let lastUserId: string | null = null;
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      const userId = session?.user.id ?? null;
+      if (event === "INITIAL_SESSION") {
+        lastUserId = userId;
+        return;
+      }
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-      void router.invalidate();
-      if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
+      const action = cacheActionFor(event, lastUserId, userId);
+      lastUserId = userId;
+      if (action === "clear") {
+        // Another student may use this device next (or the session ended in another tab):
+        // leave the signed-in pages first, then drop everything that was loaded.
+        void router.invalidate().finally(() => {
+          queryClient.clear();
+          if (event !== "SIGNED_OUT") void router.invalidate();
+        });
+      } else {
+        void router.invalidate();
+        void queryClient.invalidateQueries();
+      }
       // Social sign-in and email confirmation return to the public /auth page.
       if (event === "SIGNED_IN" && router.state.location.pathname === "/auth") {
         void router.navigate({ to: "/dashboard" });
