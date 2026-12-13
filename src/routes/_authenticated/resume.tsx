@@ -131,13 +131,11 @@ function ResumePage() {
 
   const save = useMutation({
     mutationFn: async () => {
-      const { error } = await supabase
-        .from("resumes")
-        .upsert({
-          user_id: await uid(),
-          data: JSON.parse(JSON.stringify(resume)),
-          updated_at: new Date().toISOString(),
-        });
+      const { error } = await supabase.from("resumes").upsert({
+        user_id: await uid(),
+        data: JSON.parse(JSON.stringify(resume)),
+        updated_at: new Date().toISOString(),
+      });
       if (error) throw error;
     },
     onSuccess: () => {

@@ -75,8 +75,7 @@ function Onboarding() {
         });
       }
       void navigate({ to: "/dashboard" });
-    }
-    else setIndex(index + 1);
+    } else setIndex(index + 1);
   };
 
   return (
