@@ -27,11 +27,29 @@ type Mode = "signin" | "signup" | "forgot";
 
 function GoogleLogo() {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-      <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z" />
-      <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z" />
-      <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z" />
-      <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z" />
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      aria-hidden="true"
+    >
+      <path
+        fill="#4285F4"
+        d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
+      />
     </svg>
   );
 }
@@ -64,11 +82,17 @@ function AuthPage() {
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: `${window.location.origin}/auth`, data: { full_name: name.trim() } },
+          options: {
+            emailRedirectTo: `${window.location.origin}/auth`,
+            data: { full_name: name.trim() },
+          },
         });
         if (error) toast.error(error.message);
         else if (data.session) void navigate({ to: "/dashboard" });
-        else setNotice("Check your email and open the confirmation link to finish creating your account.");
+        else
+          setNotice(
+            "Check your email and open the confirmation link to finish creating your account.",
+          );
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
           redirectTo: `${window.location.origin}/reset-password`,
@@ -82,7 +106,9 @@ function AuthPage() {
   };
 
   const social = async (provider: "google" | "lovable") => {
-    const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: `${window.location.origin}/auth` });
+    const result = await lovable.auth.signInWithOAuth(provider, {
+      redirect_uri: `${window.location.origin}/auth`,
+    });
     if (result.error) {
       toast.error("Sign-in didn't complete. Please try again.");
       return;
@@ -91,7 +117,12 @@ function AuthPage() {
     void navigate({ to: "/dashboard" });
   };
 
-  const heading = mode === "signin" ? "Welcome back" : mode === "signup" ? "Create your account" : "Reset your password";
+  const heading =
+    mode === "signin"
+      ? "Welcome back"
+      : mode === "signup"
+        ? "Create your account"
+        : "Reset your password";
 
   return (
     <div className="flex min-h-screen flex-col items-center bg-background px-4 py-10">
@@ -104,12 +135,26 @@ function AuthPage() {
           {mode === "signup" ? (
             <div className="space-y-1.5">
               <Label htmlFor="name">Full name</Label>
-              <Input id="name" required maxLength={100} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
+              <Input
+                id="name"
+                required
+                maxLength={100}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                autoComplete="name"
+              />
             </div>
           ) : null}
           <div className="space-y-1.5">
             <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
+            <Input
+              id="email"
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
+            />
           </div>
           {mode !== "forgot" ? (
             <div className="space-y-1.5">
@@ -125,9 +170,20 @@ function AuthPage() {
               />
             </div>
           ) : null}
-          {notice ? <p role="status" className="rounded-lg bg-secondary p-3 text-sm text-secondary-foreground">{notice}</p> : null}
+          {notice ? (
+            <p
+              role="status"
+              className="rounded-lg bg-secondary p-3 text-sm text-secondary-foreground"
+            >
+              {notice}
+            </p>
+          ) : null}
           <Button type="submit" className="h-11 w-full" disabled={busy}>
-            {mode === "signin" ? "Sign in" : mode === "signup" ? "Create account" : "Send reset link"}
+            {mode === "signin"
+              ? "Sign in"
+              : mode === "signup"
+                ? "Create account"
+                : "Send reset link"}
           </Button>
         </form>
 
@@ -143,12 +199,23 @@ function AuthPage() {
                 type="button"
                 onClick={() => social("google")}
                 className="flex h-11 w-full items-center justify-center rounded-md text-sm font-medium"
-                style={{ background: "#FFFFFF", border: "1px solid #747775", color: "#1F1F1F", gap: 10, padding: "0 12px" }}
+                style={{
+                  background: "#FFFFFF",
+                  border: "1px solid #747775",
+                  color: "#1F1F1F",
+                  gap: 10,
+                  padding: "0 12px",
+                }}
               >
                 <GoogleLogo />
                 Continue with Google
               </button>
-              <Button type="button" variant="outline" className="h-11 w-full" onClick={() => social("lovable")}>
+              <Button
+                type="button"
+                variant="outline"
+                className="h-11 w-full"
+                onClick={() => social("lovable")}
+              >
                 <LovableMark className="size-[18px]" />
                 Continue with Lovable
               </Button>
@@ -159,18 +226,39 @@ function AuthPage() {
         <div className="mt-5 space-y-2 text-center text-sm">
           {mode === "signin" ? (
             <>
-              <button type="button" className="text-primary underline-offset-4 hover:underline" onClick={() => { setMode("forgot"); setNotice(""); }}>
+              <button
+                type="button"
+                className="text-primary underline-offset-4 hover:underline"
+                onClick={() => {
+                  setMode("forgot");
+                  setNotice("");
+                }}
+              >
                 Forgot password?
               </button>
               <p className="text-muted-foreground">
                 New here?{" "}
-                <button type="button" className="font-medium text-primary underline-offset-4 hover:underline" onClick={() => { setMode("signup"); setNotice(""); }}>
+                <button
+                  type="button"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                  onClick={() => {
+                    setMode("signup");
+                    setNotice("");
+                  }}
+                >
                   Create an account
                 </button>
               </p>
             </>
           ) : (
-            <button type="button" className="text-primary underline-offset-4 hover:underline" onClick={() => { setMode("signin"); setNotice(""); }}>
+            <button
+              type="button"
+              className="text-primary underline-offset-4 hover:underline"
+              onClick={() => {
+                setMode("signin");
+                setNotice("");
+              }}
+            >
               Back to sign in
             </button>
           )}

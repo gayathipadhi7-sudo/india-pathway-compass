@@ -7,7 +7,9 @@ export function RouteError({ error, reset }: ErrorComponentProps) {
   return (
     <div className="mx-auto max-w-md py-16 text-center">
       <h1 className="text-xl font-semibold">This page didn't load</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Please check your connection and try again.</p>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Please check your connection and try again.
+      </p>
       <Button
         className="mt-6"
         onClick={() => {

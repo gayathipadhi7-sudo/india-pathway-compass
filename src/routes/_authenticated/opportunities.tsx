@@ -8,7 +8,12 @@ import { Label } from "@/components/ui/label";
 import { PageHeader } from "@/components/PageHeader";
 import { selectClass } from "@/components/ProfileFields";
 import { RouteError, RouteNotFound } from "@/components/RouteStates";
-import { OFFICIAL_PORTALS, buildSearchLinks, type OpportunityLink, type OpportunityType } from "@/lib/opportunities";
+import {
+  OFFICIAL_PORTALS,
+  buildSearchLinks,
+  type OpportunityLink,
+  type OpportunityType,
+} from "@/lib/opportunities";
 import { profileQuery, reportQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authenticated/opportunities")({
@@ -16,9 +21,14 @@ export const Route = createFileRoute("/_authenticated/opportunities")({
     const r = s["role"];
     return typeof r === "string" && r.trim() ? { role: r.slice(0, 120) } : {};
   },
-  head: () => ({ meta: [{ title: "Opportunities — PathFinder AI" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: "Opportunities — PathFinder AI" }, { name: "robots", content: "noindex" }],
+  }),
   loader: ({ context: { queryClient } }) =>
-    Promise.all([queryClient.ensureQueryData(profileQuery), queryClient.ensureQueryData(reportQuery("careers"))]),
+    Promise.all([
+      queryClient.ensureQueryData(profileQuery),
+      queryClient.ensureQueryData(reportQuery("careers")),
+    ]),
   component: Opportunities,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
@@ -48,7 +58,9 @@ function Opportunities() {
   const { data: careers } = useSuspenseQuery(reportQuery("careers"));
   const [role, setRole] = useState(search.role ?? "");
   const [location, setLocation] = useState(profile.preferred_locations[0] ?? profile.city);
-  const [type, setType] = useState<OpportunityType>(profile.education_stage === "graduate_job_seeker" ? "job" : "internship");
+  const [type, setType] = useState<OpportunityType>(
+    profile.education_stage === "graduate_job_seeker" ? "job" : "internship",
+  );
   const [links, setLinks] = useState(() => buildSearchLinks(search.role ?? "", location, type));
 
   const suggestions = careers?.content.careers.map((c) => c.title) ?? [];
@@ -60,27 +72,52 @@ function Opportunities() {
 
   return (
     <div>
-      <PageHeader title="Opportunities" description="Search live internships and jobs on genuine job sites and official government portals." />
+      <PageHeader
+        title="Opportunities"
+        description="Search live internships and jobs on genuine job sites and official government portals."
+      />
 
       <p className="mb-5 flex gap-2 rounded-2xl bg-secondary p-4 text-sm text-secondary-foreground">
         <ShieldCheck className="mt-0.5 size-4 shrink-0" />
         <span>
-          PathFinder AI never shows made-up vacancies. Each link opens a live search on the real site, where you see current openings and apply on the employer's own page. Never pay anyone for a job or internship offer.
+          PathFinder AI never shows made-up vacancies. Each link opens a live search on the real
+          site, where you see current openings and apply on the employer's own page. Never pay
+          anyone for a job or internship offer.
         </span>
       </p>
 
-      <form onSubmit={submit} className="grid gap-4 rounded-2xl border border-border bg-card p-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1.5fr)_minmax(0,1fr)_auto] sm:items-end">
+      <form
+        onSubmit={submit}
+        className="grid gap-4 rounded-2xl border border-border bg-card p-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1.5fr)_minmax(0,1fr)_auto] sm:items-end"
+      >
         <div className="space-y-1.5">
           <Label htmlFor="role">Role or field</Label>
-          <Input id="role" required maxLength={120} placeholder="e.g. Web developer" value={role} onChange={(e) => setRole(e.target.value)} />
+          <Input
+            id="role"
+            required
+            maxLength={120}
+            placeholder="e.g. Web developer"
+            value={role}
+            onChange={(e) => setRole(e.target.value)}
+          />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="location">Location (optional)</Label>
-          <Input id="location" maxLength={80} value={location} onChange={(e) => setLocation(e.target.value)} />
+          <Input
+            id="location"
+            maxLength={80}
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+          />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="type">Looking for</Label>
-          <select id="type" className={selectClass} value={type} onChange={(e) => setType(e.target.value === "job" ? "job" : "internship")}>
+          <select
+            id="type"
+            className={selectClass}
+            value={type}
+            onChange={(e) => setType(e.target.value === "job" ? "job" : "internship")}
+          >
             <option value="internship">Internship</option>
             <option value="job">Job</option>
           </select>

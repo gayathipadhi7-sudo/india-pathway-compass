@@ -11,7 +11,12 @@ import { RouteError, RouteNotFound } from "@/components/RouteStates";
 import { profileQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authenticated/onboarding")({
-  head: () => ({ meta: [{ title: "Set up your profile — PathFinder AI" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [
+      { title: "Set up your profile — PathFinder AI" },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
   loader: ({ context }) => context.queryClient.ensureQueryData(profileQuery),
   component: Onboarding,
   errorComponent: RouteError,
@@ -21,7 +26,11 @@ export const Route = createFileRoute("/_authenticated/onboarding")({
 const STEPS: { part: ProfilePart; title: string; text: string }[] = [
   { part: "about", title: "About you", text: "Let's start with the basics." },
   { part: "education", title: "Your studies", text: "This decides which options we show you." },
-  { part: "self", title: "Interests and skills", text: "Pick from the suggestions or type your own." },
+  {
+    part: "self",
+    title: "Interests and skills",
+    text: "Pick from the suggestions or type your own.",
+  },
   { part: "goals", title: "Your goal", text: "Last step. You can change all of this later." },
 ];
 
@@ -45,7 +54,11 @@ function Onboarding() {
     // Each step is saved as it is finished, so a student who stops halfway keeps their answers.
     const { data, error } = await supabase
       .from("profiles")
-      .update({ ...draft, onboarding_completed: last || profile.onboarding_completed, updated_at: new Date().toISOString() })
+      .update({
+        ...draft,
+        onboarding_completed: last || profile.onboarding_completed,
+        updated_at: new Date().toISOString(),
+      })
       .eq("id", profile.id)
       .select("*")
       .single();
@@ -74,7 +87,11 @@ function Onboarding() {
           <p className="mb-5 mt-1 text-sm text-muted-foreground">{step.text}</p>
           <ProfileFields part={step.part} value={draft} onChange={setDraft} />
           <div className="mt-7 flex justify-between gap-3">
-            <Button variant="outline" disabled={index === 0 || saving} onClick={() => setIndex(index - 1)}>
+            <Button
+              variant="outline"
+              disabled={index === 0 || saving}
+              onClick={() => setIndex(index - 1)}
+            >
               Back
             </Button>
             <Button onClick={next} disabled={saving}>

@@ -2,22 +2,62 @@ import type { Tables } from "@/integrations/supabase/types";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { TagInput } from "@/components/TagInput";
-import { INTEREST_SUGGESTIONS, SKILL_SUGGESTIONS, STAGES, STATES, STRENGTH_SUGGESTIONS, courseLabel } from "@/lib/constants";
+import {
+  INTEREST_SUGGESTIONS,
+  SKILL_SUGGESTIONS,
+  STAGES,
+  STATES,
+  STRENGTH_SUGGESTIONS,
+  courseLabel,
+} from "@/lib/constants";
 
 export type ProfileDraft = Pick<
   Tables<"profiles">,
-  | "full_name" | "phone" | "state" | "city" | "education_stage" | "current_course" | "institution"
-  | "target_goal" | "interests" | "skills" | "strengths" | "preferred_locations" | "languages"
+  | "full_name"
+  | "phone"
+  | "state"
+  | "city"
+  | "education_stage"
+  | "current_course"
+  | "institution"
+  | "target_goal"
+  | "interests"
+  | "skills"
+  | "strengths"
+  | "preferred_locations"
+  | "languages"
 >;
 
 export function toDraft(p: Tables<"profiles">): ProfileDraft {
   const {
-    full_name, phone, state, city, education_stage, current_course, institution,
-    target_goal, interests, skills, strengths, preferred_locations, languages,
+    full_name,
+    phone,
+    state,
+    city,
+    education_stage,
+    current_course,
+    institution,
+    target_goal,
+    interests,
+    skills,
+    strengths,
+    preferred_locations,
+    languages,
   } = p;
   return {
-    full_name, phone, state, city, education_stage, current_course, institution,
-    target_goal, interests, skills, strengths, preferred_locations, languages,
+    full_name,
+    phone,
+    state,
+    city,
+    education_stage,
+    current_course,
+    institution,
+    target_goal,
+    interests,
+    skills,
+    strengths,
+    preferred_locations,
+    languages,
   };
 }
 
@@ -25,8 +65,10 @@ export type ProfilePart = "about" | "education" | "self" | "goals";
 
 /** Returns what is still missing in one part, or "" when it can be saved. */
 export function partError(d: ProfileDraft, part: ProfilePart): string {
-  if (part === "about" && (!d.full_name.trim() || !d.state)) return "Please enter your name and state.";
-  if (part === "education" && !d.education_stage) return "Please choose where you are in your studies.";
+  if (part === "about" && (!d.full_name.trim() || !d.state))
+    return "Please enter your name and state.";
+  if (part === "education" && !d.education_stage)
+    return "Please choose where you are in your studies.";
   if (part === "self" && d.interests.length === 0) return "Add at least one interest.";
   return "";
 }
@@ -43,18 +85,29 @@ export function ProfileFields({
   value: ProfileDraft;
   onChange: (next: ProfileDraft) => void;
 }) {
-  const set = <K extends keyof ProfileDraft>(key: K, v: ProfileDraft[K]) => onChange({ ...value, [key]: v });
+  const set = <K extends keyof ProfileDraft>(key: K, v: ProfileDraft[K]) =>
+    onChange({ ...value, [key]: v });
 
   if (part === "about") {
     return (
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5 sm:col-span-2">
           <Label htmlFor="full_name">Full name</Label>
-          <Input id="full_name" maxLength={100} value={value.full_name} onChange={(e) => set("full_name", e.target.value)} />
+          <Input
+            id="full_name"
+            maxLength={100}
+            value={value.full_name}
+            onChange={(e) => set("full_name", e.target.value)}
+          />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="state">State</Label>
-          <select id="state" className={selectClass} value={value.state} onChange={(e) => set("state", e.target.value)}>
+          <select
+            id="state"
+            className={selectClass}
+            value={value.state}
+            onChange={(e) => set("state", e.target.value)}
+          >
             <option value="">Select your state</option>
             {STATES.map((s) => (
               <option key={s}>{s}</option>
@@ -63,11 +116,22 @@ export function ProfileFields({
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="city">City / town</Label>
-          <Input id="city" maxLength={80} value={value.city} onChange={(e) => set("city", e.target.value)} />
+          <Input
+            id="city"
+            maxLength={80}
+            value={value.city}
+            onChange={(e) => set("city", e.target.value)}
+          />
         </div>
         <div className="space-y-1.5 sm:col-span-2">
           <Label htmlFor="phone">Phone (optional)</Label>
-          <Input id="phone" type="tel" maxLength={15} value={value.phone} onChange={(e) => set("phone", e.target.value)} />
+          <Input
+            id="phone"
+            type="tel"
+            maxLength={15}
+            value={value.phone}
+            onChange={(e) => set("phone", e.target.value)}
+          />
         </div>
       </div>
     );
@@ -83,7 +147,9 @@ export function ProfileFields({
               <label
                 key={s.value}
                 className={`cursor-pointer rounded-xl border p-3 text-sm ${
-                  value.education_stage === s.value ? "border-primary bg-secondary" : "border-border bg-card"
+                  value.education_stage === s.value
+                    ? "border-primary bg-secondary"
+                    : "border-border bg-card"
                 }`}
               >
                 <input
@@ -103,11 +169,21 @@ export function ProfileFields({
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
               <Label htmlFor="current_course">{courseLabel(value.education_stage)}</Label>
-              <Input id="current_course" maxLength={120} value={value.current_course} onChange={(e) => set("current_course", e.target.value)} />
+              <Input
+                id="current_course"
+                maxLength={120}
+                value={value.current_course}
+                onChange={(e) => set("current_course", e.target.value)}
+              />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="institution">School / college name</Label>
-              <Input id="institution" maxLength={150} value={value.institution} onChange={(e) => set("institution", e.target.value)} />
+              <Input
+                id="institution"
+                maxLength={150}
+                value={value.institution}
+                onChange={(e) => set("institution", e.target.value)}
+              />
             </div>
           </div>
         ) : null}
@@ -120,15 +196,30 @@ export function ProfileFields({
       <div className="space-y-5">
         <div className="space-y-1.5">
           <Label htmlFor="interests">What are you interested in?</Label>
-          <TagInput id="interests" value={value.interests} onChange={(v) => set("interests", v)} suggestions={INTEREST_SUGGESTIONS} />
+          <TagInput
+            id="interests"
+            value={value.interests}
+            onChange={(v) => set("interests", v)}
+            suggestions={INTEREST_SUGGESTIONS}
+          />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="skills">Skills you already have</Label>
-          <TagInput id="skills" value={value.skills} onChange={(v) => set("skills", v)} suggestions={SKILL_SUGGESTIONS} />
+          <TagInput
+            id="skills"
+            value={value.skills}
+            onChange={(v) => set("skills", v)}
+            suggestions={SKILL_SUGGESTIONS}
+          />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="strengths">Your strengths</Label>
-          <TagInput id="strengths" value={value.strengths} onChange={(v) => set("strengths", v)} suggestions={STRENGTH_SUGGESTIONS} />
+          <TagInput
+            id="strengths"
+            value={value.strengths}
+            onChange={(v) => set("strengths", v)}
+            suggestions={STRENGTH_SUGGESTIONS}
+          />
         </div>
       </div>
     );
@@ -148,11 +239,21 @@ export function ProfileFields({
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="preferred_locations">Where would you like to study or work?</Label>
-        <TagInput id="preferred_locations" value={value.preferred_locations} onChange={(v) => set("preferred_locations", v)} placeholder="e.g. Hyderabad" />
+        <TagInput
+          id="preferred_locations"
+          value={value.preferred_locations}
+          onChange={(v) => set("preferred_locations", v)}
+          placeholder="e.g. Hyderabad"
+        />
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="languages">Languages you know</Label>
-        <TagInput id="languages" value={value.languages} onChange={(v) => set("languages", v)} suggestions={["English", "Hindi", "Telugu", "Tamil", "Kannada", "Marathi", "Bengali"]} />
+        <TagInput
+          id="languages"
+          value={value.languages}
+          onChange={(v) => set("languages", v)}
+          suggestions={["English", "Hindi", "Telugu", "Tamil", "Kannada", "Marathi", "Bengali"]}
+        />
       </div>
     </div>
   );

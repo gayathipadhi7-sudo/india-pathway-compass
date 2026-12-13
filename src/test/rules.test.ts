@@ -9,7 +9,9 @@ describe("opportunities only link to known real sites", () => {
       expect(links.length).toBeGreaterThan(0);
       for (const l of links) {
         expect(ALLOWED_HOSTS).toContain(new URL(l.url).host);
-        expect(decodeURIComponent(l.url).toLowerCase().replace(/[-+]/g, " ")).toContain("data analyst");
+        expect(decodeURIComponent(l.url).toLowerCase().replace(/[-+]/g, " ")).toContain(
+          "data analyst",
+        );
       }
     }
   });
@@ -24,6 +26,8 @@ describe("opportunities only link to known real sites", () => {
 describe("roadmap progress", () => {
   it("is the share of steps marked done", () => {
     expect(roadmapProgress([])).toBe(0);
-    expect(roadmapProgress([{ done: true }, { done: false }, { done: false }, { done: true }])).toBe(50);
+    expect(
+      roadmapProgress([{ done: true }, { done: false }, { done: false }, { done: true }]),
+    ).toBe(50);
   });
 });

@@ -8,7 +8,9 @@ import { RouteError, RouteNotFound } from "@/components/RouteStates";
 import { reportQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authenticated/careers")({
-  head: () => ({ meta: [{ title: "Careers — PathFinder AI" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: "Careers — PathFinder AI" }, { name: "robots", content: "noindex" }],
+  }),
   loader: ({ context }) => context.queryClient.ensureQueryData(reportQuery("careers")),
   component: Careers,
   errorComponent: RouteError,
@@ -32,8 +34,15 @@ function Meter({ label, value }: { label: string; value: number }) {
 function Careers() {
   return (
     <div>
-      <PageHeader title="Careers" description="Careers that suit you, with how well each fits and how ready you are today. Scores are AI estimates from your profile." />
-      <ReportSection kind="careers" label="Recommend careers" emptyText="Get career matches based on your interests, strengths, skills and academic records.">
+      <PageHeader
+        title="Careers"
+        description="Careers that suit you, with how well each fits and how ready you are today. Scores are AI estimates from your profile."
+      />
+      <ReportSection
+        kind="careers"
+        label="Recommend careers"
+        emptyText="Get career matches based on your interests, strengths, skills and academic records."
+      >
         {(r) => (
           <div className="space-y-4">
             {r.careers.map((c) => (
@@ -51,7 +60,9 @@ function Careers() {
                       <p className="mb-1 font-medium">Skills you already have</p>
                       <div className="flex flex-wrap gap-1.5">
                         {c.skills_you_have.map((s) => (
-                          <Badge key={s} variant="secondary">{s}</Badge>
+                          <Badge key={s} variant="secondary">
+                            {s}
+                          </Badge>
                         ))}
                       </div>
                     </div>
@@ -60,12 +71,15 @@ function Careers() {
                     <p className="mb-1 font-medium">Skills to build</p>
                     <div className="flex flex-wrap gap-1.5">
                       {c.skills_missing.map((s) => (
-                        <Badge key={s} variant="outline">{s}</Badge>
+                        <Badge key={s} variant="outline">
+                          {s}
+                        </Badge>
                       ))}
                     </div>
                   </div>
                   <p>
-                    <span className="font-medium">Usual education:</span> <span className="text-muted-foreground">{c.typical_education}</span>
+                    <span className="font-medium">Usual education:</span>{" "}
+                    <span className="text-muted-foreground">{c.typical_education}</span>
                   </p>
                   <div>
                     <p className="mb-1 font-medium">First steps</p>
@@ -78,10 +92,14 @@ function Careers() {
                 </div>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Button asChild size="sm">
-                    <Link to="/roadmap" search={{ target: c.title }}>Build a roadmap for this</Link>
+                    <Link to="/roadmap" search={{ target: c.title }}>
+                      Build a roadmap for this
+                    </Link>
                   </Button>
                   <Button asChild size="sm" variant="outline">
-                    <Link to="/opportunities" search={{ role: c.title }}>Find opportunities</Link>
+                    <Link to="/opportunities" search={{ role: c.title }}>
+                      Find opportunities
+                    </Link>
                   </Button>
                 </div>
               </article>

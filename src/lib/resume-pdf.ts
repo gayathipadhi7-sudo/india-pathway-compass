@@ -15,7 +15,12 @@ export async function buildResumePdf(r: ResumeData): Promise<Blob> {
       y = M;
     }
   };
-  const write = (text: string, size: number, style: "normal" | "bold" | "italic" = "normal", gray = 30) => {
+  const write = (
+    text: string,
+    size: number,
+    style: "normal" | "bold" | "italic" = "normal",
+    gray = 30,
+  ) => {
     if (!text.trim()) return;
     doc.setFont("helvetica", style);
     doc.setFontSize(size);
@@ -44,20 +49,27 @@ export async function buildResumePdf(r: ResumeData): Promise<Blob> {
     section("Profile");
     write(r.summary, 10.5);
   }
-  const blocks = (title: string, items: { title: string; place: string; period: string; details: string }[]) => {
+  const blocks = (
+    title: string,
+    items: { title: string; place: string; period: string; details: string }[],
+  ) => {
     const filled = items.filter((i) => i.title.trim());
     if (filled.length === 0) return;
     section(title);
     for (const item of filled) {
       write(item.title, 11, "bold");
       write([item.place, item.period].filter(Boolean).join("  |  "), 10, "italic", 80);
-      for (const line of item.details.split("\n")) write(line.trim() ? `• ${line.trim()}` : "", 10.5);
+      for (const line of item.details.split("\n"))
+        write(line.trim() ? `• ${line.trim()}` : "", 10.5);
       y += 5;
     }
   };
   blocks("Education", r.education);
   blocks("Experience", r.experience);
-  blocks("Projects", r.projects.map((p) => ({ ...p, place: "", period: "" })));
+  blocks(
+    "Projects",
+    r.projects.map((p) => ({ ...p, place: "", period: "" })),
+  );
   if (r.skills.length > 0) {
     section("Skills");
     write(r.skills.join(", "), 10.5);

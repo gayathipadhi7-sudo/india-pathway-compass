@@ -6,7 +6,9 @@ import { RouteError, RouteNotFound } from "@/components/RouteStates";
 import { reportQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authenticated/pathways")({
-  head: () => ({ meta: [{ title: "Education pathways — PathFinder AI" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: "Education pathways — PathFinder AI" }, { name: "robots", content: "noindex" }],
+  }),
   loader: ({ context }) => context.queryClient.ensureQueryData(reportQuery("pathways")),
   component: Pathways,
   errorComponent: RouteError,
@@ -16,15 +18,26 @@ export const Route = createFileRoute("/_authenticated/pathways")({
 function Pathways() {
   return (
     <div>
-      <PageHeader title="Education pathways" description="What you can study next from where you are now, in order of best fit." />
-      <ReportSection kind="pathways" label="Recommend pathways" emptyText="Get study options matched to your current stage, marks, interests and goal.">
+      <PageHeader
+        title="Education pathways"
+        description="What you can study next from where you are now, in order of best fit."
+      />
+      <ReportSection
+        kind="pathways"
+        label="Recommend pathways"
+        emptyText="Get study options matched to your current stage, marks, interests and goal."
+      >
         {(r) => (
           <div className="space-y-4">
-            <p className="rounded-2xl bg-secondary p-4 text-sm text-secondary-foreground">{r.overview}</p>
+            <p className="rounded-2xl bg-secondary p-4 text-sm text-secondary-foreground">
+              {r.overview}
+            </p>
             {r.pathways.map((p, i) => (
               <article key={p.title} className="rounded-2xl border border-border bg-card p-5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="flex size-7 items-center justify-center rounded-full bg-saffron text-sm font-bold text-saffron-foreground">{i + 1}</span>
+                  <span className="flex size-7 items-center justify-center rounded-full bg-saffron text-sm font-bold text-saffron-foreground">
+                    {i + 1}
+                  </span>
                   <h2 className="text-lg font-semibold">{p.title}</h2>
                   <Badge variant="secondary">{p.type}</Badge>
                   <Badge variant="outline">{p.duration}</Badge>
@@ -37,7 +50,11 @@ function Pathways() {
                   </div>
                   <div>
                     <dt className="font-medium">Entrance exams</dt>
-                    <dd className="text-muted-foreground">{p.entrance_exams.length > 0 ? p.entrance_exams.join(", ") : "None usually needed"}</dd>
+                    <dd className="text-muted-foreground">
+                      {p.entrance_exams.length > 0
+                        ? p.entrance_exams.join(", ")
+                        : "None usually needed"}
+                    </dd>
                   </div>
                   <div>
                     <dt className="font-medium">Can lead to</dt>
@@ -50,7 +67,10 @@ function Pathways() {
                 </dl>
               </article>
             ))}
-            <p className="text-xs text-muted-foreground">Confirm eligibility, exam dates and fees on the official website of each exam or college before applying.</p>
+            <p className="text-xs text-muted-foreground">
+              Confirm eligibility, exam dates and fees on the official website of each exam or
+              college before applying.
+            </p>
           </div>
         )}
       </ReportSection>

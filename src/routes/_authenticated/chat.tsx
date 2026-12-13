@@ -11,7 +11,9 @@ import { RouteError, RouteNotFound } from "@/components/RouteStates";
 import { chatQuery, uid } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authenticated/chat")({
-  head: () => ({ meta: [{ title: "Career guide chat — PathFinder AI" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: "Career guide chat — PathFinder AI" }, { name: "robots", content: "noindex" }],
+  }),
   loader: ({ context }) => context.queryClient.ensureQueryData(chatQuery),
   component: Chat,
   errorComponent: RouteError,
@@ -44,12 +46,18 @@ function Chat() {
       const { data } = await supabase.auth.getSession();
       const response = await fetch("/api/chat", {
         method: "POST",
-        headers: { "content-type": "application/json", authorization: `Bearer ${data.session?.access_token ?? ""}` },
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${data.session?.access_token ?? ""}`,
+        },
         body: JSON.stringify({ message }),
       });
       if (!response.ok || !response.body) {
         const problem: unknown = await response.json().catch(() => null);
-        const error = typeof problem === "object" && problem !== null && "error" in problem ? String(problem.error) : "";
+        const error =
+          typeof problem === "object" && problem !== null && "error" in problem
+            ? String(problem.error)
+            : "";
         throw new Error(error || "The guide could not reply. Please try again.");
       }
       const reader = response.body.getReader();
@@ -70,7 +78,10 @@ function Chat() {
   };
 
   const clear = async () => {
-    const { error } = await supabase.from("chat_messages").delete().eq("user_id", await uid());
+    const { error } = await supabase
+      .from("chat_messages")
+      .delete()
+      .eq("user_id", await uid());
     if (error) toast.error("The chat could not be cleared.");
     await queryClient.invalidateQueries({ queryKey: chatQuery.queryKey });
   };
@@ -106,10 +117,17 @@ function Chat() {
       <div className="space-y-3 pb-40" aria-live="polite">
         {messages.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-border bg-card p-6 text-center">
-            <p className="text-sm text-muted-foreground">Start with a question, or try one of these:</p>
+            <p className="text-sm text-muted-foreground">
+              Start with a question, or try one of these:
+            </p>
             <div className="mt-3 flex flex-wrap justify-center gap-2">
               {STARTERS.map((s) => (
-                <button key={s} type="button" className="rounded-full border border-border px-3 py-1.5 text-sm hover:border-primary" onClick={() => void send(s)}>
+                <button
+                  key={s}
+                  type="button"
+                  className="rounded-full border border-border px-3 py-1.5 text-sm hover:border-primary"
+                  onClick={() => void send(s)}
+                >
                   {s}
                 </button>
               ))}
@@ -120,7 +138,9 @@ function Chat() {
           <div key={m.id} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
             <p
               className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm ${
-                m.role === "user" ? "bg-primary text-primary-foreground" : "border border-border bg-card"
+                m.role === "user"
+                  ? "bg-primary text-primary-foreground"
+                  : "border border-border bg-card"
               }`}
             >
               {m.content}
@@ -129,7 +149,10 @@ function Chat() {
         ))}
         <div ref={endRef} />
       </div>
-      <form onSubmit={submit} className="fixed inset-x-0 bottom-0 border-t border-border bg-background/95 p-3 lg:left-64">
+      <form
+        onSubmit={submit}
+        className="fixed inset-x-0 bottom-0 border-t border-border bg-background/95 p-3 lg:left-64"
+      >
         <div className="mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)_auto] items-end gap-2 sm:px-4">
           <Textarea
             aria-label="Your message"
@@ -145,7 +168,12 @@ function Chat() {
               }
             }}
           />
-          <Button type="submit" size="icon" aria-label="Send" disabled={pending !== null || !input.trim()}>
+          <Button
+            type="submit"
+            size="icon"
+            aria-label="Send"
+            disabled={pending !== null || !input.trim()}
+          >
             <Send />
           </Button>
         </div>

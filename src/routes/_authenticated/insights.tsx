@@ -9,17 +9,29 @@ import { RouteError, RouteNotFound } from "@/components/RouteStates";
 import { recordsQuery, reportQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authenticated/insights")({
-  head: () => ({ meta: [{ title: "My analysis — PathFinder AI" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: "My analysis — PathFinder AI" }, { name: "robots", content: "noindex" }],
+  }),
   loader: ({ context: { queryClient } }) =>
-    Promise.all([queryClient.ensureQueryData(recordsQuery), queryClient.ensureQueryData(reportQuery("analysis"))]),
+    Promise.all([
+      queryClient.ensureQueryData(recordsQuery),
+      queryClient.ensureQueryData(reportQuery("analysis")),
+    ]),
   component: Insights,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
 });
 
 const isSubject = (v: unknown): v is { name: string; marks: number; max: number } =>
-  typeof v === "object" && v !== null && "name" in v && "marks" in v && "max" in v &&
-  typeof v.name === "string" && typeof v.marks === "number" && typeof v.max === "number" && v.max > 0;
+  typeof v === "object" &&
+  v !== null &&
+  "name" in v &&
+  "marks" in v &&
+  "max" in v &&
+  typeof v.name === "string" &&
+  typeof v.marks === "number" &&
+  typeof v.max === "number" &&
+  v.max > 0;
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -41,14 +53,23 @@ function Insights() {
       value: r.score_type === "cgpa" ? Number(r.score) * 10 : Number(r.score),
       label: r.score_type === "cgpa" ? `${r.score} CGPA` : `${r.score}%`,
     }));
-  const latestWithSubjects = [...records].reverse().find((r) => Array.isArray(r.subjects) && r.subjects.some(isSubject));
+  const latestWithSubjects = [...records]
+    .reverse()
+    .find((r) => Array.isArray(r.subjects) && r.subjects.some(isSubject));
   const subjects = (Array.isArray(latestWithSubjects?.subjects) ? latestWithSubjects.subjects : [])
     .filter(isSubject)
-    .map((s) => ({ name: s.name, value: Math.round((s.marks / s.max) * 100), label: `${s.marks} / ${s.max}` }));
+    .map((s) => ({
+      name: s.name,
+      value: Math.round((s.marks / s.max) * 100),
+      label: `${s.marks} / ${s.max}`,
+    }));
 
   return (
     <div>
-      <PageHeader title="My analysis" description="Your academic performance from the marks you entered, and an AI reading of your skills, strengths and interests." />
+      <PageHeader
+        title="My analysis"
+        description="Your academic performance from the marks you entered, and an AI reading of your skills, strengths and interests."
+      />
 
       <div className="mb-6 grid gap-5 lg:grid-cols-2">
         <Card title="Overall results">
@@ -58,8 +79,14 @@ function Insights() {
             <Empty text="Add an academic record with an overall score to see this chart." />
           )}
         </Card>
-        <Card title={latestWithSubjects ? `Subjects — ${latestWithSubjects.level}` : "Subject marks"}>
-          {subjects.length > 0 ? <Chart data={subjects} /> : <Empty text="Add subject marks to a record to see which subjects are strongest." />}
+        <Card
+          title={latestWithSubjects ? `Subjects — ${latestWithSubjects.level}` : "Subject marks"}
+        >
+          {subjects.length > 0 ? (
+            <Chart data={subjects} />
+          ) : (
+            <Empty text="Add subject marks to a record to see which subjects are strongest." />
+          )}
         </Card>
       </div>
 
@@ -109,7 +136,9 @@ function Insights() {
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-sm text-muted-foreground">Add skills to your profile to have them assessed.</p>
+                  <p className="text-sm text-muted-foreground">
+                    Add skills to your profile to have them assessed.
+                  </p>
                 )}
               </Card>
             </div>
@@ -156,9 +185,19 @@ function Chart({ data }: { data: { name: string; value: number; label: string }[
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
-          <XAxis dataKey="name" tick={{ fontSize: 11 }} interval={0} tickFormatter={(v: string) => (v.length > 10 ? `${v.slice(0, 9)}…` : v)} />
+          <XAxis
+            dataKey="name"
+            tick={{ fontSize: 11 }}
+            interval={0}
+            tickFormatter={(v: string) => (v.length > 10 ? `${v.slice(0, 9)}…` : v)}
+          />
           <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} />
-          <Tooltip formatter={(_v, _n, item) => [String((item.payload as { label: string }).label), "Score"]} />
+          <Tooltip
+            formatter={(_v, _n, item) => [
+              String((item.payload as { label: string }).label),
+              "Score",
+            ]}
+          />
           <Bar dataKey="value" fill="var(--chart-1)" radius={[6, 6, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>

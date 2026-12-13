@@ -18,9 +18,14 @@ import { profileQuery, reportQuery } from "@/lib/queries";
 import type { AnswerFeedback } from "@/lib/reports";
 
 export const Route = createFileRoute("/_authenticated/interview")({
-  head: () => ({ meta: [{ title: "Interview practice — PathFinder AI" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: "Interview practice — PathFinder AI" }, { name: "robots", content: "noindex" }],
+  }),
   loader: ({ context: { queryClient } }) =>
-    Promise.all([queryClient.ensureQueryData(profileQuery), queryClient.ensureQueryData(reportQuery("interview"))]),
+    Promise.all([
+      queryClient.ensureQueryData(profileQuery),
+      queryClient.ensureQueryData(reportQuery("interview")),
+    ]),
   component: Interview,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
@@ -28,7 +33,20 @@ export const Route = createFileRoute("/_authenticated/interview")({
 
 const TYPES = ["HR / general", "Technical", "Campus placement", "College admission interview"];
 
-function Question({ role, q, index }: { role: string; q: { question: string; category: string; what_interviewers_look_for: string; answer_tips: string }; index: number }) {
+function Question({
+  role,
+  q,
+  index,
+}: {
+  role: string;
+  q: {
+    question: string;
+    category: string;
+    what_interviewers_look_for: string;
+    answer_tips: string;
+  };
+  index: number;
+}) {
   const evaluate = useServerFn(evaluateAnswer);
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState<AnswerFeedback | null>(null);
@@ -50,8 +68,12 @@ function Question({ role, q, index }: { role: string; q: { question: string; cat
       </div>
       <details className="mt-3">
         <summary className="cursor-pointer font-medium text-primary">Show tips</summary>
-        <p className="mt-2"><span className="font-medium">What they look for:</span> {q.what_interviewers_look_for}</p>
-        <p className="mt-1"><span className="font-medium">How to answer:</span> {q.answer_tips}</p>
+        <p className="mt-2">
+          <span className="font-medium">What they look for:</span> {q.what_interviewers_look_for}
+        </p>
+        <p className="mt-1">
+          <span className="font-medium">How to answer:</span> {q.answer_tips}
+        </p>
       </details>
       <Textarea
         className="mt-3"
@@ -62,17 +84,34 @@ function Question({ role, q, index }: { role: string; q: { question: string; cat
         value={answer}
         onChange={(e) => setAnswer(e.target.value)}
       />
-      <Button size="sm" className="mt-2" disabled={check.isPending || answer.trim().length < 10} onClick={() => check.mutate()}>
+      <Button
+        size="sm"
+        className="mt-2"
+        disabled={check.isPending || answer.trim().length < 10}
+        onClick={() => check.mutate()}
+      >
         {check.isPending ? <Loader2 className="animate-spin" /> : null}
         {check.isPending ? "Checking…" : "Get feedback"}
       </Button>
       {feedback ? (
         <div className="mt-3 space-y-2 rounded-xl bg-muted p-4">
-          <p className="font-semibold">Score: {Math.max(0, Math.min(10, Math.round(feedback.score)))} / 10</p>
+          <p className="font-semibold">
+            Score: {Math.max(0, Math.min(10, Math.round(feedback.score)))} / 10
+          </p>
           <p>{feedback.feedback}</p>
-          {feedback.strengths.length > 0 ? <p><span className="font-medium">Good:</span> {feedback.strengths.join(" · ")}</p> : null}
-          {feedback.improvements.length > 0 ? <p><span className="font-medium">Improve:</span> {feedback.improvements.join(" · ")}</p> : null}
-          <p><span className="font-medium">A stronger version:</span> {feedback.sample_answer}</p>
+          {feedback.strengths.length > 0 ? (
+            <p>
+              <span className="font-medium">Good:</span> {feedback.strengths.join(" · ")}
+            </p>
+          ) : null}
+          {feedback.improvements.length > 0 ? (
+            <p>
+              <span className="font-medium">Improve:</span> {feedback.improvements.join(" · ")}
+            </p>
+          ) : null}
+          <p>
+            <span className="font-medium">A stronger version:</span> {feedback.sample_answer}
+          </p>
         </div>
       ) : null}
     </li>
@@ -88,16 +127,32 @@ function Interview() {
 
   return (
     <div>
-      <PageHeader title="Interview practice" description="Get practice questions for your role, write your answers and receive feedback." />
+      <PageHeader
+        title="Interview practice"
+        description="Get practice questions for your role, write your answers and receive feedback."
+      />
       <div className="grid gap-4 rounded-2xl border border-border bg-card p-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1.5fr)_auto] sm:items-end">
         <div className="space-y-1.5">
           <Label htmlFor="role">Role or course you are preparing for</Label>
-          <Input id="role" maxLength={200} placeholder="e.g. Junior accountant" value={role} onChange={(e) => setRole(e.target.value)} />
+          <Input
+            id="role"
+            maxLength={200}
+            placeholder="e.g. Junior accountant"
+            value={role}
+            onChange={(e) => setRole(e.target.value)}
+          />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="type">Interview type</Label>
-          <select id="type" className={selectClass} value={type} onChange={(e) => setType(e.target.value)}>
-            {TYPES.map((t) => <option key={t}>{t}</option>)}
+          <select
+            id="type"
+            className={selectClass}
+            value={type}
+            onChange={(e) => setType(e.target.value)}
+          >
+            {TYPES.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
           </select>
         </div>
         <GenerateButton
@@ -111,7 +166,8 @@ function Interview() {
       {report ? (
         <>
           <p className="mb-3 mt-6 text-sm text-muted-foreground">
-            {report.content.interview_type} questions for <span className="font-medium text-foreground">{report.content.role}</span>
+            {report.content.interview_type} questions for{" "}
+            <span className="font-medium text-foreground">{report.content.role}</span>
           </p>
           <ol className="space-y-4">
             {report.content.questions.map((q, i) => (

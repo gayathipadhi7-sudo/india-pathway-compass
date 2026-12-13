@@ -50,7 +50,11 @@ export const reportQuery = <K extends ReportKind>(kind: K) =>
         .maybeSingle();
       if (error) throw error;
       if (!data) return null;
-      return { id: data.id, created_at: data.created_at, content: data.content as unknown as ReportMap[K] };
+      return {
+        id: data.id,
+        created_at: data.created_at,
+        content: data.content as unknown as ReportMap[K],
+      };
     },
   });
 
@@ -58,7 +62,10 @@ export const reportQuery = <K extends ReportKind>(kind: K) =>
 export const reportKindsQuery = queryOptions({
   queryKey: ["report", "kinds"],
   queryFn: async () => {
-    const { data, error } = await supabase.from("ai_reports").select("kind").eq("user_id", await uid());
+    const { data, error } = await supabase
+      .from("ai_reports")
+      .select("kind")
+      .eq("user_id", await uid());
     if (error) throw error;
     return [...new Set(data.map((r) => r.kind))];
   },
@@ -80,7 +87,11 @@ export const stepsQuery = queryOptions({
 export const resumeQuery = queryOptions({
   queryKey: ["resume"],
   queryFn: async () => {
-    const { data, error } = await supabase.from("resumes").select("data").eq("user_id", await uid()).maybeSingle();
+    const { data, error } = await supabase
+      .from("resumes")
+      .select("data")
+      .eq("user_id", await uid())
+      .maybeSingle();
     if (error) throw error;
     return data ? (data.data as unknown as Partial<ResumeData>) : null;
   },

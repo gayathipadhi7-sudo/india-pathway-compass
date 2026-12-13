@@ -53,7 +53,12 @@ export interface ResumeReviewReport {
 export interface InterviewReport {
   role: string;
   interview_type: string;
-  questions: { question: string; category: string; what_interviewers_look_for: string; answer_tips: string }[];
+  questions: {
+    question: string;
+    category: string;
+    what_interviewers_look_for: string;
+    answer_tips: string;
+  }[];
 }
 export interface AnswerFeedback {
   score: number;
@@ -71,7 +76,14 @@ export interface ReportMap {
   interview: InterviewReport;
 }
 export type ReportKind = keyof ReportMap;
-export const REPORT_KINDS = ["analysis", "pathways", "careers", "skill_gap", "resume_review", "interview"] as const;
+export const REPORT_KINDS = [
+  "analysis",
+  "pathways",
+  "careers",
+  "skill_gap",
+  "resume_review",
+  "interview",
+] as const;
 
 export interface Subject {
   name: string;
@@ -93,6 +105,15 @@ export interface ResumeData {
   achievements: string[];
 }
 export const EMPTY_RESUME: ResumeData = {
-  name: "", email: "", phone: "", location: "", links: "", summary: "",
-  education: [], experience: [], projects: [], skills: [], achievements: [],
+  name: "",
+  email: "",
+  phone: "",
+  location: "",
+  links: "",
+  summary: "",
+  education: [],
+  experience: [],
+  projects: [],
+  skills: [],
+  achievements: [],
 };

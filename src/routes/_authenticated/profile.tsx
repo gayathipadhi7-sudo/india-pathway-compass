@@ -6,14 +6,27 @@ import { Download, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import {
-  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
-  AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PageHeader } from "@/components/PageHeader";
-import { ProfileFields, partError, selectClass, toDraft, type ProfilePart } from "@/components/ProfileFields";
+import {
+  ProfileFields,
+  partError,
+  selectClass,
+  toDraft,
+  type ProfilePart,
+} from "@/components/ProfileFields";
 import { RouteError, RouteNotFound } from "@/components/RouteStates";
 import { deleteAccount } from "@/lib/ai.functions";
 import { RECORD_LEVELS } from "@/lib/constants";
@@ -22,9 +35,14 @@ import { profileQuery, recordsQuery, uid } from "@/lib/queries";
 import type { Subject } from "@/lib/reports";
 
 export const Route = createFileRoute("/_authenticated/profile")({
-  head: () => ({ meta: [{ title: "Profile & records — PathFinder AI" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: "Profile & records — PathFinder AI" }, { name: "robots", content: "noindex" }],
+  }),
   loader: ({ context: { queryClient } }) =>
-    Promise.all([queryClient.ensureQueryData(profileQuery), queryClient.ensureQueryData(recordsQuery)]),
+    Promise.all([
+      queryClient.ensureQueryData(profileQuery),
+      queryClient.ensureQueryData(recordsQuery),
+    ]),
   component: ProfilePage,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
@@ -66,7 +84,10 @@ function ProfilePage() {
 
   return (
     <div>
-      <PageHeader title="Profile & records" description="The AI uses what you enter here. Keep it up to date for better guidance." />
+      <PageHeader
+        title="Profile & records"
+        description="The AI uses what you enter here. Keep it up to date for better guidance."
+      />
       <div className="space-y-5">
         {PARTS.map(({ part, title }) => (
           <section key={part} className="rounded-2xl border border-border bg-card p-5">
@@ -90,7 +111,15 @@ function Records() {
   const { data: records } = useSuspenseQuery(recordsQuery);
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
-  const [form, setForm] = useState({ level: "10th", board: "", institution: "", stream: "", year: "", score: "", scoreType: "percentage" });
+  const [form, setForm] = useState({
+    level: "10th",
+    board: "",
+    institution: "",
+    stream: "",
+    year: "",
+    score: "",
+    scoreType: "percentage",
+  });
   const [subjects, setSubjects] = useState([emptySubject]);
 
   const add = useMutation({
@@ -101,13 +130,20 @@ function Records() {
         throw new Error(`Score must be between 0 and ${limit}.`);
       }
       const year = form.year === "" ? null : Number(form.year);
-      if (year !== null && (!Number.isInteger(year) || year < 1980 || year > 2100)) throw new Error("Enter a valid year.");
+      if (year !== null && (!Number.isInteger(year) || year < 1980 || year > 2100))
+        throw new Error("Enter a valid year.");
       const cleaned: Subject[] = [];
       for (const s of subjects) {
         if (!s.name.trim()) continue;
         const marks = Number(s.marks);
         const max = Number(s.max);
-        if (!Number.isFinite(marks) || !Number.isFinite(max) || max <= 0 || marks < 0 || marks > max) {
+        if (
+          !Number.isFinite(marks) ||
+          !Number.isFinite(max) ||
+          max <= 0 ||
+          marks < 0 ||
+          marks > max
+        ) {
           throw new Error(`Check the marks for ${s.name}.`);
         }
         cleaned.push({ name: s.name.trim().slice(0, 60), marks, max });
@@ -165,11 +201,16 @@ function Records() {
       </div>
 
       {records.length === 0 && !open ? (
-        <p className="text-sm text-muted-foreground">No records yet. Add your 10th, Intermediate, Diploma, ITI or degree results.</p>
+        <p className="text-sm text-muted-foreground">
+          No records yet. Add your 10th, Intermediate, Diploma, ITI or degree results.
+        </p>
       ) : null}
       <ul className="space-y-2">
         {records.map((r) => (
-          <li key={r.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 rounded-xl border border-border p-3">
+          <li
+            key={r.id}
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 rounded-xl border border-border p-3"
+          >
             <div className="min-w-0 text-sm">
               <p className="font-medium">
                 {r.level}
@@ -177,14 +218,22 @@ function Records() {
                 {r.year ? ` · ${r.year}` : ""}
               </p>
               <p className="text-muted-foreground">
-                {[r.institution, r.board_or_university].filter(Boolean).join(", ") || "No institution entered"}
+                {[r.institution, r.board_or_university].filter(Boolean).join(", ") ||
+                  "No institution entered"}
                 {r.score !== null ? ` · ${r.score}${r.score_type === "cgpa" ? " CGPA" : "%"}` : ""}
               </p>
               {Array.isArray(r.subjects) && r.subjects.length > 0 ? (
-                <p className="mt-1 text-xs text-muted-foreground">{r.subjects.length} subjects entered</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {r.subjects.length} subjects entered
+                </p>
               ) : null}
             </div>
-            <Button size="icon" variant="ghost" aria-label={`Delete ${r.level} record`} onClick={() => remove.mutate(r.id)}>
+            <Button
+              size="icon"
+              variant="ghost"
+              aria-label={`Delete ${r.level} record`}
+              onClick={() => remove.mutate(r.id)}
+            >
               <Trash2 />
             </Button>
           </li>
@@ -204,7 +253,12 @@ function Records() {
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="stream">Group / branch</Label>
-              <Input id="stream" maxLength={80} placeholder="e.g. MPC, CSE, Electrician" {...field("stream")} />
+              <Input
+                id="stream"
+                maxLength={80}
+                placeholder="e.g. MPC, CSE, Electrician"
+                {...field("stream")}
+              />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="rec-institution">School / college</Label>
@@ -242,29 +296,53 @@ function Records() {
                     aria-label={`Subject ${i + 1} name`}
                     placeholder="Subject"
                     value={s.name}
-                    onChange={(e) => setSubjects(subjects.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))}
+                    onChange={(e) =>
+                      setSubjects(
+                        subjects.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)),
+                      )
+                    }
                   />
                   <Input
                     aria-label={`Subject ${i + 1} marks`}
                     placeholder="Marks"
                     inputMode="decimal"
                     value={s.marks}
-                    onChange={(e) => setSubjects(subjects.map((x, j) => (j === i ? { ...x, marks: e.target.value } : x)))}
+                    onChange={(e) =>
+                      setSubjects(
+                        subjects.map((x, j) => (j === i ? { ...x, marks: e.target.value } : x)),
+                      )
+                    }
                   />
                   <Input
                     aria-label={`Subject ${i + 1} maximum marks`}
                     placeholder="Out of"
                     inputMode="decimal"
                     value={s.max}
-                    onChange={(e) => setSubjects(subjects.map((x, j) => (j === i ? { ...x, max: e.target.value } : x)))}
+                    onChange={(e) =>
+                      setSubjects(
+                        subjects.map((x, j) => (j === i ? { ...x, max: e.target.value } : x)),
+                      )
+                    }
                   />
-                  <Button type="button" size="icon" variant="ghost" aria-label={`Remove subject ${i + 1}`} onClick={() => setSubjects(subjects.filter((_, j) => j !== i))}>
+                  <Button
+                    type="button"
+                    size="icon"
+                    variant="ghost"
+                    aria-label={`Remove subject ${i + 1}`}
+                    onClick={() => setSubjects(subjects.filter((_, j) => j !== i))}
+                  >
                     <Trash2 />
                   </Button>
                 </div>
               ))}
             </div>
-            <Button type="button" size="sm" variant="ghost" className="mt-2" onClick={() => setSubjects([...subjects, emptySubject])}>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              className="mt-2"
+              onClick={() => setSubjects([...subjects, emptySubject])}
+            >
               <Plus /> Add subject
             </Button>
           </div>
@@ -302,10 +380,17 @@ function Privacy() {
         supabase.from("chat_messages").select("*").eq("user_id", id),
       ]);
       const all = {
-        profile: profile.data, academic_records: records.data, ai_results: reports.data,
-        roadmap_steps: steps.data, resume: resume.data, chat_messages: chat.data,
+        profile: profile.data,
+        academic_records: records.data,
+        ai_results: reports.data,
+        roadmap_steps: steps.data,
+        resume: resume.data,
+        chat_messages: chat.data,
       };
-      downloadBlob(new Blob([JSON.stringify(all, null, 2)], { type: "application/json" }), "pathfinder-my-data.json");
+      downloadBlob(
+        new Blob([JSON.stringify(all, null, 2)], { type: "application/json" }),
+        "pathfinder-my-data.json",
+      );
     } catch {
       toast.error("Your data could not be downloaded. Please try again.");
     } finally {
@@ -331,7 +416,8 @@ function Privacy() {
     <section className="rounded-2xl border border-border bg-card p-5">
       <h2 className="text-lg font-semibold">Privacy</h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        Only you can see your profile, marks, results, resume and chat. Your phone number is never sent to the AI.
+        Only you can see your profile, marks, results, resume and chat. Your phone number is never
+        sent to the AI.
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         <Button variant="outline" onClick={exportData} disabled={busy}>
@@ -347,7 +433,8 @@ function Privacy() {
             <AlertDialogHeader>
               <AlertDialogTitle>Delete your account?</AlertDialogTitle>
               <AlertDialogDescription>
-                This permanently removes your account and everything saved in it. It cannot be undone.
+                This permanently removes your account and everything saved in it. It cannot be
+                undone.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>

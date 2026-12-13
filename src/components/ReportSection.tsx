@@ -12,20 +12,34 @@ export function useGenerateReport(kind: ReportKind) {
   const qc = useQueryClient();
   const run = useServerFn(generateReport);
   return useMutation({
-    mutationFn: (input: { target?: string; interviewType?: string }) => run({ data: { kind, ...input } }),
+    mutationFn: (input: { target?: string; interviewType?: string }) =>
+      run({ data: { kind, ...input } }),
     onSuccess: async (result) => {
       if (!result.ok) {
         toast.error(result.error);
         return;
       }
-      await Promise.all([qc.invalidateQueries({ queryKey: ["report"] }), qc.invalidateQueries({ queryKey: ["steps"] })]);
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ["report"] }),
+        qc.invalidateQueries({ queryKey: ["steps"] }),
+      ]);
       toast.success("Your result is ready and saved.");
     },
     onError: () => toast.error("Something went wrong. Please try again."),
   });
 }
 
-export function GenerateButton({ pending, label, onClick, disabled }: { pending: boolean; label: string; onClick: () => void; disabled?: boolean }) {
+export function GenerateButton({
+  pending,
+  label,
+  onClick,
+  disabled,
+}: {
+  pending: boolean;
+  label: string;
+  onClick: () => void;
+  disabled?: boolean;
+}) {
   return (
     <Button onClick={onClick} disabled={pending || disabled === true}>
       {pending ? <Loader2 className="animate-spin" /> : <Sparkles />}
@@ -54,9 +68,15 @@ export function ReportSection<K extends ReportKind>({
         <>
           <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-muted-foreground">
-              AI-generated from your profile on {new Date(report.created_at).toLocaleDateString("en-IN", { dateStyle: "medium" })}. Treat it as guidance, not a guarantee.
+              AI-generated from your profile on{" "}
+              {new Date(report.created_at).toLocaleDateString("en-IN", { dateStyle: "medium" })}.
+              Treat it as guidance, not a guarantee.
             </p>
-            <GenerateButton pending={generate.isPending} label="Refresh" onClick={() => generate.mutate({})} />
+            <GenerateButton
+              pending={generate.isPending}
+              label="Refresh"
+              onClick={() => generate.mutate({})}
+            />
           </div>
           {children(report.content)}
         </>
@@ -64,7 +84,11 @@ export function ReportSection<K extends ReportKind>({
         <div className="rounded-2xl border border-dashed border-border bg-card p-8 text-center">
           <p className="mx-auto max-w-md text-sm text-muted-foreground">{emptyText}</p>
           <div className="mt-4 flex justify-center">
-            <GenerateButton pending={generate.isPending} label={label} onClick={() => generate.mutate({})} />
+            <GenerateButton
+              pending={generate.isPending}
+              label={label}
+              onClick={() => generate.mutate({})}
+            />
           </div>
         </div>
       )}

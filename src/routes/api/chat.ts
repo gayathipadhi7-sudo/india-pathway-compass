@@ -13,7 +13,8 @@ export const Route = createFileRoute("/api/chat")({
         const user = await userFromRequest(request);
         if (!user) return Response.json({ error: "Please sign in again." }, { status: 401 });
         const parsed = bodySchema.safeParse(await request.json().catch(() => null));
-        if (!parsed.success) return Response.json({ error: "Type a message first." }, { status: 400 });
+        if (!parsed.success)
+          return Response.json({ error: "Type a message first." }, { status: 400 });
         const { supabase, userId } = user;
 
         const [profileRes, recordsRes, historyRes] = await Promise.all([
@@ -26,12 +27,14 @@ export const Route = createFileRoute("/api/chat")({
             .order("created_at", { ascending: false })
             .limit(20),
         ]);
-        if (!profileRes.data) return Response.json({ error: "Please complete your profile first." }, { status: 400 });
+        if (!profileRes.data)
+          return Response.json({ error: "Please complete your profile first." }, { status: 400 });
 
         const saved = await supabase
           .from("chat_messages")
           .insert({ user_id: userId, role: "user", content: parsed.data.message });
-        if (saved.error) return Response.json({ error: "Your message could not be saved." }, { status: 500 });
+        if (saved.error)
+          return Response.json({ error: "Your message could not be saved." }, { status: 500 });
 
         const history = (historyRes.data ?? []).reverse().map((m) => ({
           role: m.role === "assistant" ? ("assistant" as const) : ("user" as const),
@@ -66,7 +69,9 @@ export const Route = createFileRoute("/api/chat")({
               controller.enqueue(encoder.encode(note));
             }
             if (full) {
-              const done = await supabase.from("chat_messages").insert({ user_id: userId, role: "assistant", content: full });
+              const done = await supabase
+                .from("chat_messages")
+                .insert({ user_id: userId, role: "assistant", content: full });
               if (done.error) console.error(done.error);
             }
             controller.close();

@@ -1,6 +1,16 @@
 import { useEffect, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Briefcase, Compass, FileText, GraduationCap, LineChart, MessageCircle, Mic, Route as RouteIcon } from "lucide-react";
+import {
+  ArrowRight,
+  Briefcase,
+  Compass,
+  FileText,
+  GraduationCap,
+  LineChart,
+  MessageCircle,
+  Mic,
+  Route as RouteIcon,
+} from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
@@ -24,17 +34,57 @@ export const Route = createFileRoute("/")({
 });
 
 const FEATURES = [
-  { icon: LineChart, title: "Know yourself", text: "An AI reading of your marks, skills, strengths and interests." },
-  { icon: GraduationCap, title: "What to study next", text: "Pathways that fit your stage: Intermediate, Diploma, ITI, degree or beyond." },
-  { icon: Compass, title: "Careers that suit you", text: "Career matches with a fit score and how ready you are today." },
-  { icon: RouteIcon, title: "A roadmap you can tick off", text: "See the skills you are missing and learn them step by step." },
-  { icon: Briefcase, title: "Real opportunities only", text: "Search links to genuine job and internship sites and official government portals." },
-  { icon: FileText, title: "Resume builder", text: "Build your resume, get an AI review and download it as a PDF." },
-  { icon: Mic, title: "Interview practice", text: "Practice questions for your role, with feedback on your answers." },
-  { icon: MessageCircle, title: "Career guide chat", text: "Ask anything about studies and careers, any time." },
+  {
+    icon: LineChart,
+    title: "Know yourself",
+    text: "An AI reading of your marks, skills, strengths and interests.",
+  },
+  {
+    icon: GraduationCap,
+    title: "What to study next",
+    text: "Pathways that fit your stage: Intermediate, Diploma, ITI, degree or beyond.",
+  },
+  {
+    icon: Compass,
+    title: "Careers that suit you",
+    text: "Career matches with a fit score and how ready you are today.",
+  },
+  {
+    icon: RouteIcon,
+    title: "A roadmap you can tick off",
+    text: "See the skills you are missing and learn them step by step.",
+  },
+  {
+    icon: Briefcase,
+    title: "Real opportunities only",
+    text: "Search links to genuine job and internship sites and official government portals.",
+  },
+  {
+    icon: FileText,
+    title: "Resume builder",
+    text: "Build your resume, get an AI review and download it as a PDF.",
+  },
+  {
+    icon: Mic,
+    title: "Interview practice",
+    text: "Practice questions for your role, with feedback on your answers.",
+  },
+  {
+    icon: MessageCircle,
+    title: "Career guide chat",
+    text: "Ask anything about studies and careers, any time.",
+  },
 ];
 
-const STAGES = ["After 10th", "Intermediate", "Diploma", "ITI", "Undergraduate", "Postgraduate", "Job seekers"];
+const STAGES = [
+  "After 10th",
+  "Intermediate",
+  "Diploma",
+  "ITI",
+  "Undergraduate",
+  "Postgraduate",
+  "Job seekers",
+];
 
 function Index() {
   const [signedIn, setSignedIn] = useState(false);
@@ -72,7 +122,8 @@ function Index() {
             Not sure what comes next? <span className="text-primary">Find your path.</span>
           </h1>
           <p className="mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">
-            PathFinder AI studies your marks, skills and interests, then helps you choose what to study, which career fits and how to get there.
+            PathFinder AI studies your marks, skills and interests, then helps you choose what to
+            study, which career fits and how to get there.
           </p>
           <div className="mt-8">{cta}</div>
           <ul className="mt-10 flex flex-wrap gap-2">
@@ -102,12 +153,26 @@ function Index() {
         <section className="mx-auto max-w-6xl px-4 py-14 sm:px-8">
           <div className="grid gap-6 sm:grid-cols-3">
             {[
-              ["1", "Create your profile", "Answer a few questions about your studies, interests and goals."],
-              ["2", "Get your guidance", "The AI builds your analysis, pathways, career matches and roadmap."],
-              ["3", "Track your progress", "Everything is saved to your account, so you can pick up where you left off."],
+              [
+                "1",
+                "Create your profile",
+                "Answer a few questions about your studies, interests and goals.",
+              ],
+              [
+                "2",
+                "Get your guidance",
+                "The AI builds your analysis, pathways, career matches and roadmap.",
+              ],
+              [
+                "3",
+                "Track your progress",
+                "Everything is saved to your account, so you can pick up where you left off.",
+              ],
             ].map(([n, title, text]) => (
               <div key={n} className="rounded-2xl border border-border bg-card p-6">
-                <span className="flex size-9 items-center justify-center rounded-full bg-saffron font-display font-bold text-saffron-foreground">{n}</span>
+                <span className="flex size-9 items-center justify-center rounded-full bg-saffron font-display font-bold text-saffron-foreground">
+                  {n}
+                </span>
                 <h3 className="mt-4 text-lg font-semibold">{title}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{text}</p>
               </div>
@@ -118,7 +183,8 @@ function Index() {
       </main>
 
       <footer className="border-t border-border py-6 text-center text-xs text-muted-foreground">
-        PathFinder AI gives guidance, not guarantees. Always confirm admissions and job details on official websites.
+        PathFinder AI gives guidance, not guarantees. Always confirm admissions and job details on
+        official websites.
       </footer>
     </div>
   );

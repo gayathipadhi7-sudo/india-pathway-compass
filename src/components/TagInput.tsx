@@ -18,7 +18,8 @@ export function TagInput({
   const [draft, setDraft] = useState("");
   const add = (raw: string) => {
     const tag = raw.trim().slice(0, 60);
-    if (tag && !value.some((v) => v.toLowerCase() === tag.toLowerCase()) && value.length < 25) onChange([...value, tag]);
+    if (tag && !value.some((v) => v.toLowerCase() === tag.toLowerCase()) && value.length < 25)
+      onChange([...value, tag]);
     setDraft("");
   };
   const unused = suggestions.filter((s) => !value.includes(s));
@@ -27,9 +28,16 @@ export function TagInput({
       {value.length > 0 ? (
         <div className="flex flex-wrap gap-1.5">
           {value.map((tag) => (
-            <span key={tag} className="inline-flex items-center gap-1 rounded-full bg-secondary px-3 py-1 text-sm text-secondary-foreground">
+            <span
+              key={tag}
+              className="inline-flex items-center gap-1 rounded-full bg-secondary px-3 py-1 text-sm text-secondary-foreground"
+            >
               {tag}
-              <button type="button" aria-label={`Remove ${tag}`} onClick={() => onChange(value.filter((v) => v !== tag))}>
+              <button
+                type="button"
+                aria-label={`Remove ${tag}`}
+                onClick={() => onChange(value.filter((v) => v !== tag))}
+              >
                 <X className="size-3.5" />
               </button>
             </span>

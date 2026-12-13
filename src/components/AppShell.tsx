@@ -2,7 +2,18 @@ import { useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import {
-  Briefcase, Compass, FileText, GraduationCap, LayoutDashboard, LineChart, LogOut, Menu, MessageCircle, Mic, Route as RouteIcon, UserRound,
+  Briefcase,
+  Compass,
+  FileText,
+  GraduationCap,
+  LayoutDashboard,
+  LineChart,
+  LogOut,
+  Menu,
+  MessageCircle,
+  Mic,
+  Route as RouteIcon,
+  UserRound,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -43,7 +54,10 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
             to={to}
             {...(onNavigate ? { onClick: onNavigate } : {})}
             className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-            activeProps={{ className: "bg-sidebar-primary text-sidebar-primary-foreground font-semibold hover:bg-sidebar-primary hover:text-sidebar-primary-foreground" }}
+            activeProps={{
+              className:
+                "bg-sidebar-primary text-sidebar-primary-foreground font-semibold hover:bg-sidebar-primary hover:text-sidebar-primary-foreground",
+            }}
           >
             <Icon className="size-4 shrink-0" />
             {label}
