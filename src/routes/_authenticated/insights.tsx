@@ -101,9 +101,9 @@ function Insights() {
                   <ul className="space-y-3 text-sm">
                     {a.skills_assessment.map((s) => (
                       <li key={s.skill}>
-                        <p className="flex flex-wrap items-center gap-2 font-medium">
+                        <div className="flex flex-wrap items-center gap-2 font-medium">
                           {s.skill} <Badge variant="secondary">{s.level}</Badge>
-                        </p>
+                        </div>
                         <p className="text-muted-foreground">{s.note}</p>
                       </li>
                     ))}

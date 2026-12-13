@@ -2,12 +2,17 @@
 
 Built fresh in this project (the original project was not reachable).
 
-- [ ] Accounts: sign up, sign in, Google, Lovable, password reset
-- [ ] Onboarding + student profile + academic records
-- [ ] AI reports: analysis, pathways, careers (compatibility/readiness), skill gaps + roadmap, academic performance
-- [ ] Opportunities: real search links to official job/internship portals (no invented listings)
-- [ ] Resume builder, AI review, PDF export
-- [ ] Interview preparation
-- [ ] Dashboard + progress tracking
-- [ ] AI career guide chat (saved history)
-- [ ] Privacy: export my data, delete my account
+Done and checked in the running app with a test student:
+- Accounts (email sign-up/sign-in, password reset pages, Google, Lovable buttons), sign-in gate
+- Onboarding, profile, academic records
+- AI analysis, education pathways, careers (compatibility/readiness), skill gaps + tickable roadmap
+- Opportunities as live searches on real job sites + official portals
+- Resume builder, AI review, PDF download
+- Interview questions + answer feedback
+- Dashboard progress, AI career guide chat with saved history
+- Privacy: download my data, delete my account
+
+Open:
+- [ ] Live job listings inside the app: needs a licensed jobs data source the owner chooses
+- [ ] PM Internship Scheme and NATS portal links: removed because they did not load from the test environment; add back once the owner confirms the addresses
+- [ ] Not exercised: Google/Lovable sign-in round trip, email confirmation and reset emails, delete account
