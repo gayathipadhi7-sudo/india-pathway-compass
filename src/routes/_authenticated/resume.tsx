@@ -143,6 +143,7 @@ function ResumePage() {
     onSuccess: () => {
       queryClient.setQueryData(resumeQuery.queryKey, resume);
       toast.success("Resume saved.");
+      window.__lovableEvents?.track?.("project.resume_saved", {});
     },
     onError: () => toast.error("Your resume could not be saved. Please try again."),
   });
@@ -177,6 +178,7 @@ function ResumePage() {
     try {
       const blob = await buildResumePdf(resume);
       await deliverFile(blob, `${(resume.name || "resume").replace(/[^\w]+/g, "-")}-resume.pdf`);
+      window.__lovableEvents?.track?.("project.resume_pdf_downloaded", {});
     } catch (e) {
       console.error(e);
       toast.error("The PDF could not be created. Please try again.");

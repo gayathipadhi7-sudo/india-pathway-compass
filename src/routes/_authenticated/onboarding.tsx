@@ -68,7 +68,14 @@ function Onboarding() {
       return;
     }
     queryClient.setQueryData(profileQuery.queryKey, data);
-    if (last) void navigate({ to: "/dashboard" });
+    if (last) {
+      if (!profile.onboarding_completed) {
+        window.__lovableEvents?.track?.("project.onboarding_completed", {
+          education_stage: data.education_stage,
+        });
+      }
+      void navigate({ to: "/dashboard" });
+    }
     else setIndex(index + 1);
   };
 

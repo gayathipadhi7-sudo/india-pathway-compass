@@ -58,6 +58,9 @@ function Roadmap() {
         old?.map((s) => (s.id === input.id ? { ...s, done: input.done } : s)),
       );
     },
+    onSuccess: (_result, input) => {
+      if (input.done) window.__lovableEvents?.track?.("project.roadmap_step_completed", {});
+    },
     onError: () => toast.error("Your progress could not be saved. Please try again."),
     onSettled: () => queryClient.invalidateQueries({ queryKey: stepsQuery.queryKey }),
   });

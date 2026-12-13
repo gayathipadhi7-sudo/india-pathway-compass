@@ -53,8 +53,10 @@ function Question({
   const check = useMutation({
     mutationFn: () => evaluate({ data: { role, question: q.question, answer } }),
     onSuccess: (result) => {
-      if (result.ok) setFeedback(result.feedback);
-      else toast.error(result.error);
+      if (result.ok) {
+        setFeedback(result.feedback);
+        window.__lovableEvents?.track?.("project.interview_answer_checked", {});
+      } else toast.error(result.error);
     },
     onError: () => toast.error("Something went wrong. Please try again."),
   });

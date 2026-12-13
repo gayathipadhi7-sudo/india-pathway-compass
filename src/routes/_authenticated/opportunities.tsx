@@ -40,6 +40,13 @@ function LinkCard({ link }: { link: OpportunityLink }) {
       href={link.url}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() =>
+        // The site name and link type only; never the role or place the student searched for.
+        window.__lovableEvents?.track?.("project.opportunity_link_opened", {
+          portal: link.portal,
+          link_kind: link.kind,
+        })
+      }
       className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-border bg-card p-4 hover:border-primary"
     >
       <span className="min-w-0">
@@ -64,10 +71,19 @@ function Opportunities() {
   const [links, setLinks] = useState(() => buildSearchLinks(search.role ?? "", location, type));
 
   const suggestions = careers?.content.careers.map((c) => c.title) ?? [];
-  const run = (r: string) => setLinks(buildSearchLinks(r, location, type));
+  const run = (r: string, source: "typed" | "career_match") => {
+    const found = buildSearchLinks(r, location, type);
+    setLinks(found);
+    if (found.length > 0) {
+      window.__lovableEvents?.track?.("project.opportunity_search", {
+        opportunity_type: type,
+        source,
+      });
+    }
+  };
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    run(role);
+    run(role, "typed");
   };
 
   return (
@@ -135,7 +151,7 @@ function Opportunities() {
               className="rounded-full border border-border bg-card px-3 py-1 hover:border-primary"
               onClick={() => {
                 setRole(s);
-                run(s);
+                run(s, "career_match");
               }}
             >
               {s}

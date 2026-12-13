@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.ai_result_generated": {
+      "event_schema_version": 1,
+      "description": "A student successfully generated an AI result (analysis, pathways, careers, skill gap roadmap, resume review or interview questions).",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "education_stage": {
+            "maxLength": 60,
+            "type": "string"
+          },
+          "tool": {
+            "maxLength": 40,
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool"
+        ],
+        "type": "object"
+      }
+    },
+    "project.chat_message_sent": {
+      "event_schema_version": 1,
+      "description": "A student sent a message to the career guide chat and received a reply; the message text is never recorded.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "project.interview_answer_checked": {
+      "event_schema_version": 1,
+      "description": "A student received AI feedback on a practice interview answer.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "project.onboarding_completed": {
+      "event_schema_version": 1,
+      "description": "A student finished onboarding for the first time.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "education_stage": {
+            "maxLength": 60,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "project.opportunity_link_opened": {
+      "event_schema_version": 1,
+      "description": "A student opened a link to a job site or official portal; records the site name and link type only.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "link_kind": {
+            "maxLength": 20,
+            "type": "string"
+          },
+          "portal": {
+            "maxLength": 80,
+            "type": "string"
+          }
+        },
+        "required": [
+          "portal",
+          "link_kind"
+        ],
+        "type": "object"
+      }
+    },
+    "project.opportunity_search": {
+      "event_schema_version": 1,
+      "description": "A student ran an internship or job search; records the type and whether the role was typed or picked from career matches, never the search text.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "opportunity_type": {
+            "maxLength": 20,
+            "type": "string"
+          },
+          "source": {
+            "maxLength": 20,
+            "type": "string"
+          }
+        },
+        "required": [
+          "opportunity_type",
+          "source"
+        ],
+        "type": "object"
+      }
+    },
+    "project.resume_pdf_downloaded": {
+      "event_schema_version": 1,
+      "description": "A student downloaded their resume as a PDF.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "project.resume_saved": {
+      "event_schema_version": 1,
+      "description": "A student saved their resume.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "project.roadmap_step_completed": {
+      "event_schema_version": 1,
+      "description": "A student ticked a skill roadmap step as done.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    }
+  }
+}

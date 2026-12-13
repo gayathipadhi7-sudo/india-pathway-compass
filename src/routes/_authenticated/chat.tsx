@@ -69,6 +69,7 @@ function Chat() {
         reply += decoder.decode(value, { stream: true });
         setPending({ question: message, reply });
       }
+      window.__lovableEvents?.track?.("project.chat_message_sent", {});
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "The guide could not reply. Please try again.");
       setInput(message);

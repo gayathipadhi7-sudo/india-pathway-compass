@@ -5,7 +5,7 @@ import { Loader2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { generateReport } from "@/lib/ai.functions";
-import { reportQuery } from "@/lib/queries";
+import { profileQuery, reportQuery } from "@/lib/queries";
 import type { ReportKind, ReportMap } from "@/lib/reports";
 
 export function useGenerateReport(kind: ReportKind) {
@@ -19,6 +19,12 @@ export function useGenerateReport(kind: ReportKind) {
         toast.error(result.error);
         return;
       }
+      // Usage count only: which tool, and the student's broad education stage. Nothing that
+      // identifies the student or what the result says.
+      window.__lovableEvents?.track?.("project.ai_result_generated", {
+        tool: kind,
+        education_stage: qc.getQueryData(profileQuery.queryKey)?.education_stage ?? "",
+      });
       await Promise.all([
         qc.invalidateQueries({ queryKey: ["report"] }),
         qc.invalidateQueries({ queryKey: ["steps"] }),
