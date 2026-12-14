@@ -2,7 +2,9 @@ import { useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import {
+  BookOpen,
   Briefcase,
+  ClipboardList,
   Compass,
   FileText,
   GraduationCap,
@@ -27,10 +29,12 @@ const NAV = [
   { to: "/pathways", label: "Education pathways", icon: GraduationCap },
   { to: "/careers", label: "Careers", icon: Compass },
   { to: "/roadmap", label: "Skill roadmap", icon: RouteIcon },
+  { to: "/plan", label: "My career plan", icon: ClipboardList },
   { to: "/opportunities", label: "Opportunities", icon: Briefcase },
   { to: "/resume", label: "Resume", icon: FileText },
   { to: "/interview", label: "Interview practice", icon: Mic },
   { to: "/chat", label: "Career guide chat", icon: MessageCircle },
+  { to: "/guide", label: "How to use", icon: BookOpen },
 ] as const;
 
 function NavList({ onNavigate }: { onNavigate?: () => void }) {

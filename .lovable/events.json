@@ -26,6 +26,32 @@
         "type": "object"
       }
     },
+    "project.career_plan_downloaded": {
+      "event_schema_version": 1,
+      "description": "A student downloaded their career plan as a PDF.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
+    "project.careers_compared": {
+      "event_schema_version": 1,
+      "description": "A student put two careers side by side on the compare page; the career titles are never recorded.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
     "project.chat_message_sent": {
       "event_schema_version": 1,
       "description": "A student sent a message to the career guide chat and received a reply; the message text is never recorded.",
@@ -49,6 +75,27 @@
       "properties_schema": {
         "additionalProperties": false,
         "properties": {},
+        "type": "object"
+      }
+    },
+    "project.item_saved": {
+      "event_schema_version": 1,
+      "description": "A student saved a career or education pathway to their favourites; the title is never recorded.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "maxLength": 20,
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind"
+        ],
         "type": "object"
       }
     },

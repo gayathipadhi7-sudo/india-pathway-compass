@@ -2,14 +2,19 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/PageHeader";
 import { ReportSection } from "@/components/ReportSection";
+import { SaveButton } from "@/components/SaveButton";
 import { RouteError, RouteNotFound } from "@/components/RouteStates";
-import { reportQuery } from "@/lib/queries";
+import { reportQuery, savedQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authenticated/pathways")({
   head: () => ({
     meta: [{ title: "Education pathways — PathFinder AI" }, { name: "robots", content: "noindex" }],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(reportQuery("pathways")),
+  loader: ({ context }) =>
+    Promise.all([
+      context.queryClient.ensureQueryData(reportQuery("pathways")),
+      context.queryClient.ensureQueryData(savedQuery),
+    ]),
   component: Pathways,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
@@ -65,6 +70,9 @@ function Pathways() {
                     <dd className="text-muted-foreground">{p.considerations}</dd>
                   </div>
                 </dl>
+                <div className="mt-4">
+                  <SaveButton kind="pathway" title={p.title} details={p} />
+                </div>
               </article>
             ))}
             <p className="text-xs text-muted-foreground">

@@ -110,4 +110,18 @@ export const chatQuery = queryOptions({
   },
 });
 
+/** Careers and pathways the student marked as favourites, newest first. */
+export const savedQuery = queryOptions({
+  queryKey: ["saved"],
+  queryFn: async () => {
+    const { data, error } = await supabase
+      .from("saved_items")
+      .select("id, kind, title, details")
+      .eq("user_id", await uid())
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+    return data;
+  },
+});
+
 export { uid };

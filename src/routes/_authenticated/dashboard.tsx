@@ -162,6 +162,21 @@ function Dashboard() {
       </ul>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <Link to="/plan" className="rounded-xl border border-border bg-card p-4 hover:border-primary">
+          <span className="font-medium">My career plan</span>
+          <span className="block text-sm text-muted-foreground">
+            Everything on one page, ready to download and keep.
+          </span>
+        </Link>
+        <Link
+          to="/guide"
+          className="rounded-xl border border-border bg-card p-4 hover:border-primary"
+        >
+          <span className="font-medium">How to use PathFinder</span>
+          <span className="block text-sm text-muted-foreground">
+            What to do first, and how to keep using it later.
+          </span>
+        </Link>
         <Link
           to="/opportunities"
           className="rounded-xl border border-border bg-card p-4 hover:border-primary"

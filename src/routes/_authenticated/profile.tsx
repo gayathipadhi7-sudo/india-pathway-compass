@@ -371,16 +371,17 @@ function Privacy() {
     setBusy(true);
     try {
       const id = await uid();
-      const [profile, records, reports, steps, resume, chat] = await Promise.all([
+      const [profile, records, reports, steps, resume, chat, saved] = await Promise.all([
         supabase.from("profiles").select("*").eq("id", id),
         supabase.from("academic_records").select("*").eq("user_id", id),
         supabase.from("ai_reports").select("*").eq("user_id", id),
         supabase.from("roadmap_steps").select("*").eq("user_id", id),
         supabase.from("resumes").select("*").eq("user_id", id),
         supabase.from("chat_messages").select("*").eq("user_id", id),
+        supabase.from("saved_items").select("*").eq("user_id", id),
       ]);
       // A partial file would look complete, so stop if any part could not be read.
-      if ([profile, records, reports, steps, resume, chat].some((r) => r.error)) {
+      if ([profile, records, reports, steps, resume, chat, saved].some((r) => r.error)) {
         throw new Error("export failed");
       }
       const all = {
@@ -390,6 +391,7 @@ function Privacy() {
         roadmap_steps: steps.data,
         resume: resume.data,
         chat_messages: chat.data,
+        saved_items: saved.data,
       };
       downloadBlob(
         new Blob([JSON.stringify(all, null, 2)], { type: "application/json" }),

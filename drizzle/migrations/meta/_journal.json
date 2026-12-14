@@ -8,6 +8,13 @@
       "when": 1797129507484,
       "tag": "0000_pathfinder_core",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797263967428,
+      "tag": "0001_saved_items",
+      "breakpoints": true
     }
   ]
 }

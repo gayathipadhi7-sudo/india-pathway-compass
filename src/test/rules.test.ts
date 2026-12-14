@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ALLOWED_HOSTS, OFFICIAL_PORTALS, buildSearchLinks } from "@/lib/opportunities";
 import { roadmapProgress } from "@/lib/progress";
 import { cacheActionFor } from "@/lib/session-cache";
+import { comparableCareers, nextSteps, topCareers, type Career } from "@/lib/plan";
 
 describe("opportunities only link to known real sites", () => {
   it("search links stay on the allowed job sites and carry the student's search", () => {
@@ -44,5 +45,47 @@ describe("one student's saved data is never shown to the next person on the devi
     expect(cacheActionFor("SIGNED_IN", "a", "a")).toBe("refresh");
     expect(cacheActionFor("SIGNED_IN", null, "a")).toBe("refresh");
     expect(cacheActionFor("USER_UPDATED", "a", "a")).toBe("refresh");
+  });
+});
+
+describe("career plan", () => {
+  const career = (title: string, compatibility: number): Career => ({
+    title,
+    description: "",
+    compatibility,
+    readiness: 50,
+    why_match: "",
+    required_skills: [],
+    skills_you_have: [],
+    skills_missing: [],
+    typical_education: "",
+    first_steps: [],
+  });
+  it("shows the three best-fitting careers, best first", () => {
+    const top = topCareers([career("A", 60), career("B", 90), career("C", 40), career("D", 75)]);
+    expect(top.map((c) => c.title)).toEqual(["B", "D", "A"]);
+  });
+  it("lists only roadmap steps not yet done, in roadmap order", () => {
+    const steps = [
+      { title: "third", done: false, position: 2 },
+      { title: "first", done: true, position: 0 },
+      { title: "second", done: false, position: 1 },
+    ];
+    expect(nextSteps(steps).map((s) => s.title)).toEqual(["second", "third"]);
+  });
+  it("lets a saved favourite from an older result be compared, without repeating a career", () => {
+    const options = comparableCareers(
+      [career("A", 60)],
+      [
+        { kind: "career", details: career("A", 10) },
+        { kind: "career", details: career("Old", 70) },
+        { kind: "pathway", details: { title: "B.Sc" } },
+        { kind: "career", details: { title: "Broken" } },
+      ],
+    );
+    expect(options.map((c) => [c.title, c.compatibility])).toEqual([
+      ["A", 60],
+      ["Old", 70],
+    ]);
   });
 });

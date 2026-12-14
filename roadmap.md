@@ -13,6 +13,10 @@ Done and checked in the running app with a test student:
 - Privacy: download my data, delete my account
 
 Open:
+- [ ] My career plan page (one-page summary + PDF)
+- [ ] How-to-use guide page
+- [ ] Save favourite careers and pathways
+- [ ] Compare two careers side by side
 - [ ] Live job listings inside the app: needs a licensed jobs data source the owner chooses
 - [ ] PM Internship Scheme and NATS portal links: removed because they did not load from the test environment; add back once the owner confirms the addresses
 - [ ] Not exercised: Google/Lovable sign-in round trip, email confirmation and reset emails (delete account and data isolation were checked with a test student)

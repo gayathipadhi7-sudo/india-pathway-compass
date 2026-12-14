@@ -4,14 +4,19 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { PageHeader } from "@/components/PageHeader";
 import { ReportSection } from "@/components/ReportSection";
+import { SaveButton } from "@/components/SaveButton";
 import { RouteError, RouteNotFound } from "@/components/RouteStates";
-import { reportQuery } from "@/lib/queries";
+import { reportQuery, savedQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authenticated/careers")({
   head: () => ({
     meta: [{ title: "Careers — PathFinder AI" }, { name: "robots", content: "noindex" }],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(reportQuery("careers")),
+  loader: ({ context }) =>
+    Promise.all([
+      context.queryClient.ensureQueryData(reportQuery("careers")),
+      context.queryClient.ensureQueryData(savedQuery),
+    ]),
   component: Careers,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
@@ -37,6 +42,11 @@ function Careers() {
       <PageHeader
         title="Careers"
         description="Careers that suit you, with how well each fits and how ready you are today. Scores are AI estimates from your profile."
+        action={
+          <Button asChild variant="outline">
+            <Link to="/compare">Compare two careers</Link>
+          </Button>
+        }
       />
       <ReportSection
         kind="careers"
@@ -101,6 +111,7 @@ function Careers() {
                       Find opportunities
                     </Link>
                   </Button>
+                  <SaveButton kind="career" title={c.title} details={c} />
                 </div>
               </article>
             ))}
