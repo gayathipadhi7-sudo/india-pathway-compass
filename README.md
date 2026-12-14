@@ -102,17 +102,13 @@ Start by identifying exactly where the previous development stopped. Show me a b
 
 The final goal is a complete, production-ready PathFinder AI platform, not just a beautiful frontend or prototype.https://lovable.dev/projects/d65efe4b-2d8d-59b8-ad34-5235d2f6b83c?magic_link=mc_4a8d8476-90ef-44af-a113-493d35604dff
 
-This project was built with [Lovable](https://lovable.dev).
+
 
 **Live app**: https://india-pathway-compass.lovable.app
 
-## Build with Lovable
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/aaf611c9-fa77-4fd3-8bf3-4adb2d5f4c60).
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+
 
 ## Development
 
